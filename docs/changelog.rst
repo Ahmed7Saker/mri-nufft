@@ -53,6 +53,10 @@ Fixes
 - ``MRIStackedNUFFTGPU`` accepts smaps on the GPU and ``smaps_cached=True``
   (:gh:`453`).
 - The off-resonance interpolators given on the GPU stay on it (:gh:`453`).
+- The ``cufinufft`` and ``stacked-cufinufft`` backends wait for the pending copies
+  of the smaps to the GPU before their memory is reused by new ones (:gh:`453`).
+- ``op`` of the ``cufinufft`` backend without smaps accepts an output array of shape
+  ``(n_batchs, n_coils, n_samples)`` on the GPU (:gh:`453`).
 - The Toeplitz kernel of single precision ``cufinufft`` operators is no longer
   computed and stored in double precision (:gh:`454`).
 - ``gram_op`` computes the Toeplitz kernel again if the samples or the density of
