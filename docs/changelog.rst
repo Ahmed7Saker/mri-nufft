@@ -23,12 +23,27 @@ Improvements
 
 - The ``mlx-nufft`` extra accepts every ``0.3.x`` release of mlx-nufft from
   0.3.3 instead of exactly 0.3.3 (:gh:`447`).
+- The default ``gpu_method`` of the ``cufinufft`` backend is now ``(3, 2)``, which
+  makes the adjoint faster. ``gpu_method=0`` restores the choice of cufinufft. It
+  can be set per type of transform (:gh:`453`).
+- The ``cufinufft`` and ``stacked-cufinufft`` backends make fewer passes over the
+  memory between the transforms (:gh:`453`).
 
 Fixes
 ^^^^^
 
 - Siemens raw data shifts are returned in the logical read, phase and slice axes
   for reconstruction, instead of the patient Sag, Cor and Tra axes.
+- The SENSE adjoint of the ``cufinufft`` and ``stacked-cufinufft`` backends
+  overwrites the output image given on the GPU, instead of accumulating on it
+  (:gh:`453`).
+- The Toeplitz Gram operator of ``cufinufft`` supports ``n_trans > 1``
+  (:gh:`453`).
+- ``async_transfer`` is no longer ignored for host arrays that are already
+  page-locked, or shared by several operators (:gh:`453`).
+- ``MRIStackedNUFFTGPU`` accepts smaps on the GPU and ``smaps_cached=True``
+  (:gh:`453`).
+- The off-resonance interpolators given on the GPU stay on it (:gh:`453`).
 
 1.7.0 (2026-12-03)
 ------------------
