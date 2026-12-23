@@ -28,6 +28,9 @@ Improvements
   can be set per type of transform (:gh:`453`).
 - The ``cufinufft`` and ``stacked-cufinufft`` backends make fewer passes over the
   memory between the transforms (:gh:`453`).
+- The 3D Toeplitz Gram operator on GPU no longer allocates zero-padded images: it
+  uses less memory, and is faster for volumes up to about 192x192x192
+  (:gh:`454`).
 
 Fixes
 ^^^^^
@@ -44,6 +47,8 @@ Fixes
 - ``MRIStackedNUFFTGPU`` accepts smaps on the GPU and ``smaps_cached=True``
   (:gh:`453`).
 - The off-resonance interpolators given on the GPU stay on it (:gh:`453`).
+- The Toeplitz kernel of single precision operators is no longer computed and
+  stored in double precision (:gh:`454`).
 
 1.7.0 (2026-12-03)
 ------------------
